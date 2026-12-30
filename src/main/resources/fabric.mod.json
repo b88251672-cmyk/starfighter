@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "starfighter",
+  "version": "1.0.0",
+  "name": "Starfighter Elytra",
+  "description": "Gliding players become a starfighter. Client-side only.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.starfighter.StarfighterClient"
+    ]
+  },
+  "mixins": [
+    "starfighter.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
