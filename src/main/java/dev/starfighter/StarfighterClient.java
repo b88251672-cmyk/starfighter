@@ -50,8 +50,8 @@ public class StarfighterClient implements ClientModInitializer {
             Vec3 pos = player.getPosition(partial);
             PoseStack pose = new PoseStack();
             pose.translate(pos.x - camera.x, pos.y + 0.3 - camera.y, pos.z - camera.z);
-            pose.mulPose(Axis.YP.rotationDegrees(-player.getViewYRot(partial)));
-            pose.mulPose(Axis.XP.rotationDegrees(player.getViewXRot(partial)));
+                        pose.mulPose(new org.joml.Matrix4f().rotateY((float) Math.toRadians(-player.getViewYRot(partial))));
+            pose.mulPose(new org.joml.Matrix4f().rotateX((float) Math.toRadians(player.getViewXRot(partial))));
 
             boolean boost = isBoosting(mc, player);
             context.submitNodeCollector().submitCustomGeometry(pose, RenderTypes.debugQuads(),
